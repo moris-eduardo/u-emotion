@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluación Diaria - U-EMOTION</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #d6ccc7;
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+
+        h1 {
+            margin-top: 25px;
+            margin-bottom: 10px;
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        .card {
+            width: 85%;
+            max-width: 380px;
+            margin: 20px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            font-size: 15px;
+            text-align: left;
+            box-sizing: border-box;
+        }
+
+        .evaluacion {
+            width: 85%;
+            max-width: 380px;
+            margin: 25px auto 90px;
+            background: #f7f9c8;
+            padding: 18px;
+            text-align: left;
+            border-radius: 12px;
+            box-sizing: border-box;
+        }
+
+        .evaluacion strong {
+            display: block;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        .evaluacion textarea {
+            width: 100%;
+            height: 120px;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #aaa;
+            resize: none;
+            font-size: 14px;
+            box-sizing: border-box;
+            margin-bottom: 15px;
+        }
+
+        .btn {
+            margin-top: 12px;
+            padding: 10px;
+            width: 100%;
+            border: none;
+            border-radius: 8px;
+            background: #333;
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #555;
+        }
+
+        .evaluacion select {
+            width: 100%;
+            padding: 8px;
+            border-radius: 6px;
+            margin: 10px 0;
+            border: 1px solid #999;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+
+        .nota {
+            background: white;
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-size: 14px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+        }
+
+        .pregunta {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .pregunta:last-child {
+            border-bottom: none;
+        }
+
+        .pregunta label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .opciones {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .opcion {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .navbar {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            background-color: #d6ccc7;
+            padding: 10px 0;
+            border-top: 2px solid #b9b0ac;
+        }
+
+        .navbar img {
+            width: 30px;
+            transition: 0.2s ease;
+        }
+
+        .navbar img:hover {
+            transform: scale(1.2);
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<h1>U-EMOTION</h1>
+<div class="card">
+    Bienvenido a la evaluación diaria
+</div>
+
+<div class="evaluacion">
+    <strong>Agregue evaluaciones tipo cuestionario</strong>
+
+    <div class="pregunta">
+        <label>1. ¿Cómo te sientes hoy?</label>
+        <div class="opciones">
+            <div class="opcion">
+                <input type="radio" id="p1_op1" name="p1" value="Muy bien">
+                <label for="p1_op1">Muy bien</label>
+            </div>
+            <div class="opcion">
+                <input type="radio" id="p1_op2" name="p1" value="Bien">
+                <label for="p1_op2">Bien</label>
+            </div>
+            <div class="opcion">
+                <input type="radio" id="p1_op3" name="p1" value="Regular">
+                <label for="p1_op3">Regular</label>
+            </div>
+            <div class="opcion">
+                <input type="radio" id="p1_op4" name="p1" value="Mal">
+                <label for="p1_op4">Mal</label>
+            </div>
+        </div>
+    </div>
+
+    <div class="pregunta">
+        <label>2. ¿Has dormido bien?</label>
+        <div class="opciones">
+            <div class="opcion">
+                <input type="radio" id="p2_op1" name="p2" value="Sí, muy bien">
+                <label for="p2_op1">Sí, muy bien</label>
+            </div>
+            <div class="opcion">
+                <input type="radio" id="p2_op2" name="p2" value="Regular">
+                <label for="p2_op2">Regular</label>
+            </div>
+            <div class="opcion">
+                <input type="radio" id="p2_op3" name="p2" value="No, muy poco">
+                <label for="p2_op3">No, muy poco</label>
+            </div>
+        </div>
+    </div>
+
+    <div class="pregunta">
+        <label>3. ¿Has tenido pensamientos negativos hoy?</label>
+        <div class="opciones">
+            <div class="opcion">
+                <input type="radio" id="p3_op1" name="p3" value="No, ninguno">
+                <label for="p3_op1">No, ninguno</label>
+            </div>
+            <div class="opcion">
+                <input type="radio" id="p3_op2" name="p3" value="Algunos">
+                <label for="p3_op2">Algunos</label>
+            </div>
+            <div class="opcion">
+                <input type="radio" id="p3_op3" name="p3" value="Muchos">
+                <label for="p3_op3">Muchos</label>
+            </div>
+        </div>
+    </div>
+
+    <div class="pregunta">
+        <label>4. ¿Has realizado alguna actividad física hoy?</label>
+        <div class="opciones">
+            <div class="opcion">
+                <input type="radio" id="p4_op1" name="p4" value="Sí, bastante">
+                <label for="p4_op1">Sí, bastante</label>
+            </div>
+            <div class="opcion">
+                <input type="radio" id="p4_op2" name="p4" value="Un poco">
+                <label for="p4_op2">Un poco</label>
+            </div>
+            <div class="opcion">
+                <input type="radio" id="p4_op3" name="p4" value="No">
+                <label for="p4_op3">No</label>
+            </div>
+        </div>
+    </div>
+
+    <div class="pregunta">
+        <label>5. Comentarios adicionales:</label>
+        <textarea id="comentarios" placeholder="Escribe aquí cualquier comentario adicional..."></textarea>
+    </div>
+
+    <button class="btn" onclick="guardarEvaluacion()">Entregar evaluación</button>
+
+    <select id="fechaFiltro" style="margin-top: 20px;"></select>
+
+    <div id="evaluacionesRecientes"></div>
+</div>
+<div class="navbar">
+    <img src="https://cdn-icons-png.flaticon.com/512/1946/1946488.png"
+        onclick="window.location.href='/inicial'">
+
+    <img src="https://cdn-icons-png.flaticon.com/512/954/954591.png"
+        onclick="window.location.href='/orientacion'">
+
+    <img src="https://cdn-icons-png.flaticon.com/512/833/833472.png"
+        onclick="window.location.href='/autocuidado'">
+
+    <img src="https://cdn-icons-png.flaticon.com/512/561/561127.png"
+        onclick="window.location.href='/recomendaciones'">
+
+    <img src="https://cdn-icons-png.flaticon.com/512/456/456212.png"
+        onclick="window.location.href='/perfil'">
+</div>
+<script>
+    let evaluaciones = JSON.parse(localStorage.getItem("evaluacionesDiarias") || "{}");
+
+    function actualizarSelect() {
+        const filtro = document.getElementById("fechaFiltro");
+        filtro.innerHTML = "";
+        const fechas = Object.keys(evaluaciones);
+
+        if (fechas.length === 0) {
+            filtro.innerHTML = `<option>No hay evaluaciones guardadas</option>`;
+            document.getElementById("evaluacionesRecientes").innerHTML = "";
+            return;
+        }
+
+        fechas.forEach(f => {
+            const op = document.createElement("option");
+            op.value = f;
+            op.textContent = f;
+            filtro.appendChild(op);
+        });
+
+        mostrarEvaluaciones(fechas[0]);
+    }
+
+    function guardarEvaluacion() {
+        const respuestas = {};
+        
+        const p1 = document.querySelector('input[name="p1"]:checked');
+        if (!p1) return alert("Por favor responde la pregunta 1");
+        respuestas.p1 = p1.value;
+        
+        const p2 = document.querySelector('input[name="p2"]:checked');
+        if (!p2) return alert("Por favor responde la pregunta 2");
+        respuestas.p2 = p2.value;
+        
+        const p3 = document.querySelector('input[name="p3"]:checked');
+        if (!p3) return alert("Por favor responde la pregunta 3");
+        respuestas.p3 = p3.value;
+        
+        const p4 = document.querySelector('input[name="p4"]:checked');
+        if (!p4) return alert("Por favor responde la pregunta 4");
+        respuestas.p4 = p4.value;
+        
+        respuestas.comentarios = document.getElementById("comentarios").value.trim();
+
+        const fecha = new Date().toLocaleDateString();
+
+        if (!evaluaciones[fecha]) evaluaciones[fecha] = [];
+        evaluaciones[fecha].push(respuestas);
+
+        localStorage.setItem("evaluacionesDiarias", JSON.stringify(evaluaciones));
+
+        document.querySelectorAll('input[type="radio"]').forEach(radio => radio.checked = false);
+        document.getElementById("comentarios").value = "";
+        
+        actualizarSelect();
+        alert("Evaluación guardada correctamente");
+    }
+
+    function mostrarEvaluaciones(fecha) {
+        const cont = document.getElementById("evaluacionesRecientes");
+        cont.innerHTML = "";
+
+        if (!evaluaciones[fecha]) return;
+
+        evaluaciones[fecha].forEach((eval, index) => {
+            const div = document.createElement("div");
+            div.className = "nota";
+
+            div.innerHTML = `
+                <div style="margin-bottom: 8px;"><strong>Evaluación del ${fecha}</strong></div>
+                <div>1. ¿Cómo te sientes hoy? <strong>${eval.p1}</strong></div>
+                <div>2. ¿Has dormido bien? <strong>${eval.p2}</strong></div>
+                <div>3. ¿Has tenido pensamientos negativos hoy? <strong>${eval.p3}</strong></div>
+                <div>4. ¿Has realizado alguna actividad física hoy? <strong>${eval.p4}</strong></div>
+                ${eval.comentarios ? `<div>Comentarios: ${eval.comentarios}</div>` : ''}
+                <div style="margin-top:8px; display:flex; gap:10px;">
+                    <button onclick="borrarEvaluacion('${fecha}',${index})"
+                        style="padding:5px 10px; background:#c0392b; border:none; color:white; font-size:12px;">
+                        Borrar
+                    </button>
+                </div>
+            `;
+
+            cont.appendChild(div);
+        });
+    }
+
+    function borrarEvaluacion(fecha, index) {
+        if (!confirm("¿Seguro que deseas borrar esta evaluación?")) return;
+
+        evaluaciones[fecha].splice(index, 1);
+
+        if (evaluaciones[fecha].length === 0) {
+            delete evaluaciones[fecha];
+        }
+
+        localStorage.setItem("evaluacionesDiarias", JSON.stringify(evaluaciones));
+        actualizarSelect();
+    }
+
+    document.getElementById("fechaFiltro").addEventListener("change", (e) => {
+        mostrarEvaluaciones(e.target.value);
+    });
+
+    actualizarSelect();
+</script>
+
+</body>
+</html>

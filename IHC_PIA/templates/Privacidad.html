@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Privacidad</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+         background-color: #d6ccc7;
+        color: #333;
+        transition: 0.3s ease-in-out;
+    }
+
+    /* Modo oscuro */
+    .dark {
+        background: #0e0e0e;
+        color: #ededed;
+    }
+
+    .container {
+        padding: 20px;
+        max-width: 420px;
+        margin: auto;
+    }
+
+    h1 {
+        text-align: center;
+        margin-bottom: 10px;
+        animation: fadeIn 1s ease;
+    }
+
+    /* Animación suave */
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section {
+        background: white;
+        padding: 15px;
+        border-radius: 12px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        margin-bottom: 12px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .dark .section {
+        background: #1a1a1a;
+        box-shadow: 0 2px 6px rgba(255,255,255,0.05);
+    }
+
+    .section:hover {
+        transform: scale(1.01);
+    }
+
+    .section h3 {
+        margin: 0;
+        font-size: 17px;
+    }
+
+    .content {
+        display: none;
+        margin-top: 10px;
+        font-size: 15px;
+        line-height: 1.4;
+    }
+
+    /* Botón modo oscuro */
+    #darkBtn {
+        position: fixed;
+        top: 15px;
+        right: 15px;
+        background: #0078ff;
+        color: white;
+        border: none;
+        padding: 10px 14px;
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 14px;
+    }
+
+    .dark #darkBtn {
+        background: #444;
+    }
+   /* NAVBAR */
+    .navbar {
+        position: fixed;
+        bottom: 0;
+        width: 100%;
+        display: flex;
+        justify-content: space-around;
+        background-color: #d6ccc7;
+        padding: 10px 0;
+        border-top: 2px solid #b9b0ac;
+    }
+
+    .navbar img {
+        width: 30px;
+        transition: 0.2s;
+    }
+
+    .navbar img:hover {
+        transform: scale(1.2);
+        cursor: pointer;
+    }
+
+</style>
+</head>
+
+<body>
+
+
+<div class="container">
+
+    <h1>Privacidad</h1>
+    <p style="text-align:center; margin-bottom:20px;">
+        Tu información es importante. Aquí puedes ver cómo la protegemos.
+    </p>
+
+    <!-- Sección 1 -->
+    <div class="section" onclick="toggleContent('c1')">
+        <h3>🔒 ¿Qué datos recopilamos?</h3>
+        <div id="c1" class="content">
+            Recopilamos únicamente información necesaria para mejorar tu experiencia, 
+            como tus preferencias de ejercicio, progreso y configuraciones de la app. 
+            No recopilamos información sensible ni compartimos datos sin tu consentimiento.
+        </div>
+    </div>
+
+    <!-- Sección 2 -->
+    <div class="section" onclick="toggleContent('c2')">
+        <h3>🧠 Uso responsable de tus datos</h3>
+        <div id="c2" class="content">
+            Utilizamos tus datos para personalizar tus ejercicios, ayudarte a llevar 
+            un seguimiento y mejorar las funciones de la app mediante análisis anónimos.
+        </div>
+    </div>
+
+    <!-- Sección 3 -->
+    <div class="section" onclick="toggleContent('c3')">
+        <h3>🤝 No compartimos tu información</h3>
+        <div id="c3" class="content">
+            Tus datos nunca se venden ni se entregan a terceros.  
+            Solo en caso de requerimientos legales se podrían proporcionar.
+        </div>
+    </div>
+
+    <!-- Sección 4 -->
+    <div class="section" onclick="toggleContent('c4')">
+        <h3>🧽 ¿Cómo puedes borrar tus datos?</h3>
+        <div id="c4" class="content">
+            Puedes solicitar la eliminación total de tus datos enviando un mensaje al área de soporte.  
+            Tu información será eliminada en menos de 48 horas.
+        </div>
+    </div>
+
+    <!-- Sección 5 -->
+    <div class="section" onclick="toggleContent('c5')">
+        <h3>💾 Cómo los protegemos</h3>
+        <div id="c5" class="content">
+            Utilizamos cifrado estándar de la industria, servidores seguros y monitoreo constante 
+            para garantizar que tu información permanezca privada.
+        </div>
+    </div>
+
+</div>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <img src="https://cdn-icons-png.flaticon.com/512/1946/1946488.png"
+        onclick="window.location.href='/inicial'">
+
+    <img src="https://cdn-icons-png.flaticon.com/512/954/954591.png"
+        onclick="window.location.href='/orientacion'">
+
+    <img src="https://cdn-icons-png.flaticon.com/512/833/833472.png"
+        onclick="window.location.href='/autocuidado'">
+
+    <img src="https://cdn-icons-png.flaticon.com/512/561/561127.png"
+        onclick="window.location.href='/recomendaciones'">
+
+    <img src="https://cdn-icons-png.flaticon.com/512/456/456212.png"
+        onclick="window.location.href='/perfil'">
+</div>
+
+<script>
+    function toggleContent(id) {
+        const content = document.getElementById(id);
+        content.style.display = content.style.display === "block" ? "none" : "block";
+    }
+
+    document.getElementById("darkBtn").onclick = () => {
+        document.body.classList.toggle("dark");
+    };
+</script>
+
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Orientación Profesional</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background-color: #d6ccc7;
+        font-family: Arial, sans-serif;
+        text-align: center;
+    }
+
+    h1 {
+        margin-top: 30px;
+        font-size: 28px;
+        font-weight: bold;
+        padding-left: 20px;
+        text-align: left;
+    }
+
+    .card {
+        max-width: 380px;
+        margin: 30px auto;
+        background: white;
+        padding: 22px;
+        border-radius: 12px;
+        font-size: 15px;
+        text-align: center;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .card strong {
+        font-size: 17px;
+    }
+
+    .btn-apoyo {
+        max-width: 380px;
+        margin: 25px auto;
+        background: #f7d8a8;
+        padding: 18px;
+        border-radius: 12px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        transition: 0.2s ease;
+    }
+
+    .btn-apoyo:hover {
+        background: #f9c989;
+        transform: scale(1.03);
+    }
+
+    .info-contacto {
+        max-width: 380px;
+        margin: 20px auto;
+        background: #ffffffdb;
+        padding: 15px;
+        border-radius: 12px;
+        font-size: 14px;
+        line-height: 1.5;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        text-align: left;
+    }
+
+    /* NAVBAR */
+    .navbar {
+        position: fixed;
+        bottom: 0;
+        width: 100%;
+        display: flex;
+        justify-content: space-around;
+        background-color: #d6ccc7;
+        padding: 10px 0;
+        border-top: 2px solid #b9b0ac;
+    }
+
+    .navbar img {
+        width: 30px;
+        transition: 0.2s ease;
+    }
+
+    .navbar img:hover {
+        transform: scale(1.2);
+        cursor: pointer;
+    }
+</style>
+</head>
+<body>
+
+<h1 style="text-align:center;">Orientación profesional</h1>
+
+<div class="card">
+    <strong>Psicóloga asociada</strong><br>
+    Lic. Lynda Soliz
+</div>
+
+<div class="info-contacto">
+    <strong>Información de contacto</strong><br><br>
+    📞 Teléfono: <em>+52 000 000 0000</em><br>
+    📧 Correo: <em>lynda.soliz@ejemplo.com</em><br>
+    🕒 Horario de atención: <em>9:00 am - 4:00 pm</em><br>
+    📍 Modalidad: Atención virtual y presencial
+</div>
+
+<div class="btn-apoyo">Línea de apoyo</div>
+<button onclick="window.location.href='/crud'" class="register-btn">mis formularios</button>
+<!-- NAVBAR -->
+<div class="navbar">
+    <img src="https://cdn-icons-png.flaticon.com/512/1946/1946488.png"
+        onclick="window.location.href='/inicial'">
+
+    <img src="https://cdn-icons-png.flaticon.com/512/954/954591.png"
+        onclick="window.location.href='/orientacion'">
+
+    <img src="https://cdn-icons-png.flaticon.com/512/833/833472.png"
+        onclick="window.location.href='/autocuidado'">
+
+    <img src="https://cdn-icons-png.flaticon.com/512/561/561127.png"
+        onclick="window.location.href='/recomendaciones'">
+
+    <img src="https://cdn-icons-png.flaticon.com/512/456/456212.png"
+        onclick="window.location.href='/perfil'">
+</div>
+</body>
+</html>

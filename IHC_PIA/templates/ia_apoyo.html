@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Asistente</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background-color: #d6ccc7;
+        font-family: Arial, sans-serif;
+        text-align: center;
+    }
+
+    /* Aviso de desarrollo */
+    .aviso {
+        background-color: #333;
+        color: white;
+        padding: 10px;
+        font-size: 14px;
+        letter-spacing: 1px;
+    }
+
+    /* Contenedor principal del chat */
+    .chat-box {
+        background-color: #6a8f94;
+        padding: 20px;
+        width: 350px;
+        margin: 40px auto;
+        border-radius: 10px;
+        color: black;
+        text-align: left;
+    }
+
+    .chat-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .chat-header .logo {
+        width: 30px;
+        height: 30px;
+        background-color: #c7d9df;
+        color: black;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 50%;
+        font-weight: bold;
+    }
+
+    .mensaje {
+        background-color: #aac6c9;
+        padding: 12px;
+        border-radius: 8px;
+        margin-top: 15px;
+        font-size: 14px;
+    }
+
+    input {
+        width: 65%;
+        padding: 8px;
+        border-radius: 5px;
+        border: none;
+        margin-top: 10px;
+    }
+
+    button {
+        padding: 8px 15px;
+        background-color: #1f3f57;
+        color: white;
+        border-radius: 5px;
+        border: none;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background-color: #163041;
+    }
+
+    /* Barra de navegación inferior */
+    .navbar {
+        position: fixed;
+        bottom: 0;
+        width: 100%;
+        display: flex;
+        justify-content: space-around;
+        background-color: #d6ccc7;
+        padding: 10px 0;
+    }
+
+    .navbar img {
+        width: 30px;
+        transition: 0.2s ease;
+        cursor: pointer;
+    }
+
+    .navbar img:hover {
+        transform: scale(1.2);
+    }
+
+</style>
+</head>
+
+<body>
+
+    <!-- AVISO -->
+    <div class="aviso">🚧 Este sitio está en proceso de desarrollo 🚧</div>
+
+    <!-- CAJA DEL ASISTENTE -->
+    <div class="chat-box">
+        <div class="chat-header">
+            <div class="logo">UE</div>
+            <div>
+                <strong>U Emotion</strong><br>
+                <small>Tu asistente virtual</small>
+            </div>
+        </div>
+
+        <div class="mensaje">
+            ¡Hola! Soy tu asistente U-Emotion. Puedes escribirme cualquier cosa para recibir ayuda.
+        </div>
+
+        <input type="text" placeholder="Escribir..." />
+        <button>Enviar</button>
+    </div>
+
+    <!-- BARRA DE NAVEGACIÓN -->
+<div class="navbar">
+    <img src="https://cdn-icons-png.flaticon.com/512/1946/1946488.png"
+        onclick="window.location.href='/inicial'">
+
+    <img src="https://cdn-icons-png.flaticon.com/512/954/954591.png"
+        onclick="window.location.href='/orientacion'">
+
+    <img src="https://cdn-icons-png.flaticon.com/512/833/833472.png"
+        onclick="window.location.href='/autocuidado'">
+
+    <img src="https://cdn-icons-png.flaticon.com/512/561/561127.png"
+        onclick="window.location.href='/recomendaciones'">
+
+    <img src="https://cdn-icons-png.flaticon.com/512/456/456212.png"
+        onclick="window.location.href='/perfil'">
+</div>
+
+</body>
+</html>

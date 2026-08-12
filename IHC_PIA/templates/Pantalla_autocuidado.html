@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Autocuidado</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #ddd4d0;
+        margin: 0;
+        padding: 0;
+        text-align: center;
+    }
+
+    h1 {
+        font-size: 28px;
+        margin-top: 30px;
+        margin-bottom: 30px;
+        font-weight: bold;
+    }
+
+    .container {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 25px;
+        margin-bottom: 80px;
+    }
+
+    .card {
+        width: 70%;
+        max-width: 260px;
+        padding: 18px;
+        border-radius: 6px;
+        font-weight: bold;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        cursor: pointer;
+    }
+
+    .card:hover {
+        transform: scale(1.05);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    .c1 { background-color: #ffbd7a; }
+    .c2 { background-color: #f7f7a3; }
+    .c3 { background-color: #b8ff8a; }
+    .c4 { background-color: #8ffcff; }
+
+    /* Barra inferior */
+    .navbar {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 70px;
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        background-color: #ddd4d0;
+    }
+
+    .navbar img {
+        width: 38px;
+        cursor: pointer;
+        transition: transform 0.2s ease;
+    }
+
+    .navbar img:hover {
+        transform: scale(1.2);
+    }
+</style>
+</head>
+<body>
+
+<h1>Autocuidado</h1>
+
+<div class="container">
+    <div class="card c1" onclick="window.location.href='/tips-estres'">Tips para lidiar con el estrés de los exámenes</div>
+    <div class="card c2" onclick="window.location.href='/cuestionario'">Cuestionario socioemocional</div>
+    <div class="card c3" onclick="window.location.href='/ejercicios-recomendados'">Ejercicios de respiración</div>
+    <div class="card c4" onclick="window.location.href='/ia-apoyo'">Al de apoyo emocional</div>
+</div>
+
+
+<div class="navbar">
+    <img src="https://cdn-icons-png.flaticon.com/512/1946/1946488.png"
+        onclick="window.location.href='/inicial'">
+
+    <img src="https://cdn-icons-png.flaticon.com/512/954/954591.png"
+        onclick="window.location.href='/orientacion'">
+
+    <img src="https://cdn-icons-png.flaticon.com/512/833/833472.png"
+        onclick="window.location.href='/autocuidado'">
+
+    <img src="https://cdn-icons-png.flaticon.com/512/561/561127.png"
+        onclick="window.location.href='/recomendaciones'">
+
+    <img src="https://cdn-icons-png.flaticon.com/512/456/456212.png"
+        onclick="window.location.href='/perfil'">
+</div>
+
+</body>
+</html>

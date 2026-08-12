@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mis Cuestionarios</title>
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background-color: #d6ccc7;
+        font-family: Arial, sans-serif;
+        text-align: center;
+    }
+
+    .container {
+        width: 90%;
+        margin: auto;
+        max-width: 380px;
+        padding-top: 20px;
+    }
+
+    .titulo-app {
+        color: #00d12b;
+        font-size: 26px;
+        font-weight: bold;
+        text-align: left;
+        padding-left: 5px;
+    }
+
+    /* TARJETA */
+    .card {
+        width: 100%;
+        background: #ffffff;
+        margin: 25px auto;
+        padding: 20px;
+        border-radius: 15px;
+        box-shadow: 0px 4px 12px rgba(0,0,0,0.15);
+        text-align: left;
+    }
+
+    .card-title {
+        font-size: 20px;
+        font-weight: bold;
+        text-align: center;
+        margin-bottom: 18px;
+    }
+
+    .item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 0;
+        border-bottom: 1px solid #e2e2e2;
+           cursor: pointer;
+    transition: 0.2s;
+    }
+    
+.item:hover {
+    background-color: #f2f2f2;
+    transform: scale(1.01);
+}
+
+    .item-info {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .item-info i {
+        font-size: 26px;
+        color: #4a8bff;
+    }
+
+    .item-text-main {
+        font-size: 15px;
+        font-weight: bold;
+    }
+
+    .item-text-sub {
+        font-size: 12px;
+        color: gray;
+    }
+
+    .edit-icon {
+        font-size: 18px;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    .edit-icon:hover {
+        color: #0077ff;
+    }
+
+    .btn-add {
+        width: 100%;
+        margin-top: 18px;
+        padding: 12px;
+        background: linear-gradient(45deg,#3aa0ff,#0077ff);
+        border: none;
+        color: white;
+        border-radius: 10px;
+        font-size: 15px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    .btn-add:hover {
+        opacity: 0.85;
+    }
+
+    /* FORMULARIO EMERGENTE */
+    .modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.4);
+        display: none;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .modal-content {
+        background: white;
+        width: 85%;
+        max-width: 350px;
+        padding: 20px;
+        border-radius: 12px;
+        text-align: left;
+    }
+
+    .modal-content input {
+        width: 100%;
+        padding: 10px;
+        margin-top: 10px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+    }
+
+    .modal-buttons {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 15px;
+    }
+
+    .btn-cancel, .btn-save {
+        width: 48%;
+        padding: 10px;
+        border: none;
+        border-radius: 8px;
+        font-size: 14px;
+        cursor: pointer;
+    }
+
+    .btn-cancel {
+        background: #ccc;
+    }
+
+    .btn-save {
+        background: #0077ff;
+        color: white;
+        font-weight: bold;
+    }
+
+    /* NAVBAR */
+    .navbar {
+        position: fixed;
+        bottom: 0;
+        width: 100%;
+        display: flex;
+        justify-content: space-around;
+        padding: 12px 0;
+        background: transparent;
+    }
+
+    .navbar i {
+        width: 34px;
+        font-size: 34px;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    .navbar i:hover {
+        transform: scale(1.15);
+    }
+</style>
+
+</head>
+<body>
+
+<div class="container">
+    <div class="titulo-app">U-Emotion</div>
+
+    <div class="card">
+        <div class="card-title">Mis Cuestionarios y Enlaces</div>
+
+        <!-- LISTA DINÁMICA -->
+        <div id="lista-cuestionarios"></div>
+
+        <button class="btn-add" onclick="abrirModal()">Añadir Nuevo Enlace</button>
+    </div>
+</div>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <i class="fa-brands fa-wpforms" onclick="window.location.href='/cuestionario'"></i>
+    <i class="fa-solid fa-user" onclick="window.location.href='/perfil'"></i>
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+    <div class="modal-content">
+        <h3>Añadir / Editar Cuestionario</h3>
+
+        <input type="text" id="titulo" placeholder="Título del cuestionario">
+        <input type="text" id="link" placeholder="Link del formulario (URL)">
+
+        <div class="modal-buttons">
+            <button class="btn-cancel" onclick="cerrarModal()">Cancelar</button>
+            <button class="btn-save" onclick="guardarCuestionario()">Guardar</button>
+        </div>
+    </div>
+</div>
+
+<script>
+let editIndex = null;
+let cuestionarios = [
+    { titulo: "Cuestionario de Bienestar", link: "https://forms.google.com", tipo: "Google Forms" },
+    { titulo: "Encuesta Semanal de Ánimo", link: "https://typeform.com", tipo: "Typeform" }
+];
+
+function render() {
+    const lista = document.getElementById("lista-cuestionarios");
+    lista.innerHTML = "";
+
+    cuestionarios.forEach((q, index) => {
+        lista.innerHTML += `
+            <div class="item" onclick="abrirLink('${q.link}')">
+                <div class="item-info">
+                    <i class="fa-brands fa-wpforms"></i>
+                    <div>
+                        <div class="item-text-main">${q.titulo}</div>
+                        <div class="item-text-sub">${q.tipo}</div>
+                    </div>
+                </div>
+                <i class="fa-solid fa-pen edit-icon" onclick="event.stopPropagation(); editar(${index})"></i>
+            </div>
+        `;
+    });
+}
+
+function abrirModal() {
+    editIndex = null;
+    document.getElementById("titulo").value = "";
+    document.getElementById("link").value = "";
+    document.getElementById("modal").style.display = "flex";
+}
+
+function cerrarModal() {
+    document.getElementById("modal").style.display = "none";
+}
+
+function guardarCuestionario() {
+    let titulo = document.getElementById("titulo").value;
+    let link = document.getElementById("link").value;
+
+    if (titulo === "" || link === "") {
+        alert("Completa todos los campos");
+        return;
+    }
+
+    let tipo = "Google Forms";
+    if (link.includes("typeform")) tipo = "Typeform";
+
+    if (editIndex === null) {
+        cuestionarios.push({ titulo, link, tipo });
+    } else {
+        cuestionarios[editIndex] = { titulo, link, tipo };
+    }
+
+    cerrarModal();
+    render();
+}
+
+function editar(i) {
+    editIndex = i;
+    document.getElementById("titulo").value = cuestionarios[i].titulo;
+    document.getElementById("link").value = cuestionarios[i].link;
+    document.getElementById("modal").style.display = "flex";
+}
+function abrirLink(url) {
+    window.open(url, "_blank");
+}
+
+render();
+</script>
+
+</body>
+</html>

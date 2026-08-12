@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Técnica de Respiración</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background-color: #d6ccc7;
+        font-family: Arial, sans-serif;
+        text-align: center;
+        transition: 0.3s;
+    }
+
+    /* MODO OSCURO */
+    body.dark {
+        background-color: #222;
+        color: white;
+    }
+    body.dark .card,
+    body.dark .audio-box,
+    body.dark .video-box {
+        background: #333;
+        color: white;
+    }
+    body.dark .navbar {
+        background-color: #333;
+        border-top: 2px solid #555;
+    }
+    body.dark .btn {
+        background: #444;
+        color: white;
+    }
+
+    h1 {
+        margin-top: 25px;
+        font-size: 26px;
+        font-weight: bold;
+    }
+
+    .card {
+        width: 340px;
+        margin: 20px auto;
+        background: white;
+        padding: 18px;
+        border-radius: 12px;
+        font-size: 15px;
+    }
+
+    /* CÍRCULO DE ANIMACIÓN */
+    .circle {
+        width: 130px;
+        height: 130px;
+        background: #a4c9ff;
+        border-radius: 50%;
+        margin: 20px auto;
+        animation: breathing 8s ease-in-out infinite;
+    }
+
+    @keyframes breathing {
+        0% { transform: scale(0.8); }
+        50% { transform: scale(1.15); }
+        100% { transform: scale(0.8); }
+    }
+
+    /* TEMPORIZADOR */
+    .timer {
+        margin-top: 10px;
+        font-size: 22px;
+        font-weight: bold;
+    }
+
+    /* BOTONES */
+    .btn {
+        width: 340px;
+        margin: 20px auto;
+        padding: 12px;
+        border: none;
+        border-radius: 10px;
+        background: #55a9e6;
+        color: black;
+        font-size: 17px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.2s ease;
+    }
+
+    .btn:hover {
+        background: #3f95d5;
+        transform: scale(1.03);
+    }
+
+    /* ESPACIOS */
+    .audio-box,
+    .video-box {
+        width: 340px;
+        margin: 25px auto;
+        background: white;
+        border-radius: 12px;
+        padding: 15px;
+    }
+
+    video {
+        width: 100%;
+        border-radius: 12px;
+    }
+
+    /* NAVBAR */
+    .navbar {
+        position: fixed;
+        bottom: 0;
+        width: 100%;
+        display: flex;
+        justify-content: space-around;
+        background-color: #d6ccc7;
+        padding: 10px 0;
+        border-top: 2px solid #b9b0ac;
+        transition: 0.3s;
+    }
+
+    .navbar img {
+        width: 30px;
+        transition: 0.2s ease;
+    }
+
+    .navbar img:hover {
+        transform: scale(1.2);
+    }
+</style>
+</head>
+<body>
+
+<h1>Técnica de respiración</h1>
+
+<!-- BOTÓN DE MODO OSCURO -->
+<button class="btn" onclick="toggleDarkMode()">🌙 Modo oscuro</button>
+
+<div class="card">
+    Aquí encontrarás un ejercicio de respiración suave.
+    <br><br>
+    Sigue el círculo mientras se expande y contrae.
+</div>
+
+<!-- CÍRCULO ANIMADO -->
+<div class="circle"></div>
+
+<!-- TEMPORIZADOR -->
+<div class="timer" id="timer">02:00</div>
+
+<!-- BOTÓN TEMPORIZADOR -->
+<button class="btn" id="btnTimer">⏳ Iniciar temporizador</button>
+
+
+<!-- VIDEO -->
+<div class="video-box">
+    <strong>Video guía:</strong><br><br>
+
+    <!-- IFRAME CORRECTO -->
+    <iframe width="340" height="260"
+        src="https://www.youtube.com/embed/nRf19TNBx4U"
+        title="Respiración 4-7-8 para una relajación total"
+        frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen>
+    </iframe>
+
+</div>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <img src="https://cdn-icons-png.flaticon.com/512/1946/1946488.png"
+        onclick="window.location.href='/inicial'">
+
+    <img src="https://cdn-icons-png.flaticon.com/512/954/954591.png"
+        onclick="window.location.href='/orientacion'">
+
+    <img src="https://cdn-icons-png.flaticon.com/512/833/833472.png"
+        onclick="window.location.href='/autocuidado'">
+
+    <img src="https://cdn-icons-png.flaticon.com/512/561/561127.png"
+        onclick="window.location.href='/recomendaciones'">
+
+    <img src="https://cdn-icons-png.flaticon.com/512/456/456212.png"
+        onclick="window.location.href='/perfil'">
+</div>
+
+<script>
+/* ---------------- MODO OSCURO ---------------- */
+function toggleDarkMode() {
+    document.body.classList.toggle("dark");
+}
+
+/* ---------------- TEMPORIZADOR ---------------- */
+let tiempo = 120;
+let intervalo = null;
+let btn = document.getElementById("btnTimer");
+let timerTxt = document.getElementById("timer");
+let sonidoFin = new Audio("https://cdn.pixabay.com/download/audio/2022/03/15/audio_5ba42f3e4c.mp3?filename=notification-113724.mp3");
+
+function actualizarTexto() {
+    let min = Math.floor(tiempo / 60);
+    let sec = tiempo % 60;
+    timerTxt.textContent = 
+        (min < 10 ? "0" + min : min) + ":" +
+        (sec < 10 ? "0" + sec : sec);
+}
+
+btn.addEventListener("click", () => {
+    if (intervalo === null) {
+        intervalo = setInterval(() => {
+            tiempo--;
+            actualizarTexto();
+
+            if (tiempo <= 0) {
+                clearInterval(intervalo);
+                intervalo = null;
+                sonidoFin.play();
+                btn.textContent = "⏳ Iniciar temporizador";
+                tiempo = 120;
+            }
+
+        }, 1000);
+
+        btn.textContent = "🔁 Restablecer";
+
+    } else {
+        clearInterval(intervalo);
+        intervalo = null;
+        tiempo = 120;
+        actualizarTexto();
+        btn.textContent = "⏳ Iniciar temporizador";
+    }
+});
+</script>
+
+</body>
+</html>

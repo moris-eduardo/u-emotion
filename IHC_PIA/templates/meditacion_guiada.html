@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Meditación guiada</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background-color: #d6ccc7;
+        font-family: Arial, sans-serif;
+        text-align: center;
+        transition: 0.3s;
+    }
+
+    body.dark {
+        background-color: #222;
+        color: white;
+    }
+    body.dark .card,
+    body.dark .video-box {
+        background: #333;
+        color: white;
+    }
+    body.dark .navbar {
+        background-color: #333;
+        border-top: 2px solid #555;
+    }
+    body.dark .btn {
+        background: #444;
+        color: white;
+    }
+
+    h1 {
+        margin-top: 25px;
+        font-size: 26px;
+        font-weight: bold;
+    }
+
+    .card {
+        width: 340px;
+        margin: 20px auto;
+        background: white;
+        padding: 18px;
+        border-radius: 12px;
+        font-size: 15px;
+        line-height: 1.5;
+    }
+
+    /* Animación círculo */
+    .circle {
+        width: 130px;
+        height: 130px;
+        background: #ffc9de;
+        border-radius: 50%;
+        margin: 20px auto;
+        animation: breathe 10s ease-in-out infinite;
+    }
+
+    @keyframes breathe {
+        0% { transform: scale(0.8); }
+        50% { transform: scale(1.2); }
+        100% { transform: scale(0.8); }
+    }
+
+    /* TEMPORIZADOR */
+    .timer {
+        margin-top: 10px;
+        font-size: 22px;
+        font-weight: bold;
+    }
+
+    .btn {
+        width: 340px;
+        margin: 20px auto;
+        padding: 12px;
+        border: none;
+        border-radius: 10px;
+        background: #55a9e6;
+        color: black;
+        font-size: 17px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.2s ease;
+    }
+    .btn:hover {
+        transform: scale(1.03);
+    }
+
+    .video-box {
+        width: 340px;
+        margin: 25px auto;
+        background: white;
+        padding: 15px;
+        border-radius: 12px;
+    }
+
+    iframe {
+        width: 100%;
+        border-radius: 12px;
+    }
+
+    .navbar {
+        position: fixed;
+        bottom: 0;
+        width: 100%;
+        display: flex;
+        justify-content: space-around;
+        background-color: #d6ccc7;
+        padding: 10px 0;
+        border-top: 2px solid #b9b0ac;
+        transition: 0.3s;
+    }
+
+    .navbar img {
+        width: 30px;
+        transition: 0.2s ease;
+    }
+    .navbar img:hover { transform: scale(1.2); }
+</style>
+</head>
+<body>
+
+<h1>Meditación guiada</h1>
+
+<button class="btn" onclick="toggleDarkMode()">🌙 Modo oscuro</button>
+
+<div class="card">
+    <strong>Meditación guiada por 3 minutos</strong><br><br>
+    Encuentra una posición cómoda y cierra los ojos.<br><br>
+    Respira profundamente... Siente cómo el aire entra y cómo se va al exhalar.<br><br>
+    Observa tus pensamientos sin juzgarlos, déjalos pasar como nubes en el cielo.<br><br>
+    Enfoca tu atención en el presente: tu respiración, el peso de tu cuerpo, el ritmo tranquilo del momento.<br><br>
+    Si tu mente se distrae, está bien. Simplemente regresa con amabilidad a tu respiración.
+</div>
+
+<div class="circle"></div>
+
+<div class="timer" id="timer">02:00</div>
+<button class="btn" id="btnTimer">⏳ Iniciar temporizador</button>
+
+<div class="video-box">
+    <strong>Video complementario:</strong><br><br>
+    <iframe height="260" src="https://www.youtube.com/embed/inpok4MKVLM" allowfullscreen></iframe>
+</div>
+
+<button class="btn">Ejercicio completado.</button>
+
+<div class="navbar">
+    <img src="https://cdn-icons-png.flaticon.com/512/1946/1946488.png"
+        onclick="window.location.href='/inicial'">
+
+    <img src="https://cdn-icons-png.flaticon.com/512/954/954591.png"
+        onclick="window.location.href='/orientacion'">
+
+    <img src="https://cdn-icons-png.flaticon.com/512/833/833472.png"
+        onclick="window.location.href='/autocuidado'">
+
+    <img src="https://cdn-icons-png.flaticon.com/512/561/561127.png"
+        onclick="window.location.href='/recomendaciones'">
+
+    <img src="https://cdn-icons-png.flaticon.com/512/456/456212.png"
+        onclick="window.location.href='/perfil'">
+</div>
+
+<script>
+function toggleDarkMode() {
+    document.body.classList.toggle("dark");
+}
+
+let tiempo = 120;
+let intervalo = null;
+let btn = document.getElementById("btnTimer");
+let timerTxt = document.getElementById("timer");
+
+function actualizarTexto() {
+    let min = Math.floor(tiempo / 60);
+    let sec = tiempo % 60;
+    timerTxt.textContent = `${min < 10 ? "0"+min : min}:${sec < 10 ? "0"+sec : sec}`;
+}
+
+btn.addEventListener("click", () => {
+    if (intervalo === null) {
+        intervalo = setInterval(() => {
+            tiempo--;
+            actualizarTexto();
+            if (tiempo <= 0) {
+                clearInterval(intervalo);
+                intervalo = null;
+                tiempo = 120;
+                actualizarTexto();
+                btn.textContent = "⏳ Iniciar temporizador";
+            }
+        }, 1000);
+        btn.textContent = "🔁 Restablecer";
+    } else {
+        clearInterval(intervalo);
+        intervalo = null;
+        tiempo = 120;
+        actualizarTexto();
+        btn.textContent = "⏳ Iniciar temporizador";
+    }
+});
+</script>
+
+</body>
+</html>

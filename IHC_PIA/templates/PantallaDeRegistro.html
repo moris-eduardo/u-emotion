@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>U-Emotion Registro</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: Arial, sans-serif;
+        background-color: #d6ccc7;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding-top: 20px;
+        text-align: center;
+    }
+    h1 {
+        margin: 0;
+        font-size: 28px;
+        font-weight: bold;
+        width: 90%;
+        text-align: left;
+    }
+    .emoji {
+        font-size: 48px;
+        margin-left: auto;
+        margin-right: 20px;
+        margin-top: -40px;
+    }
+    .sub {
+        margin-top: 10px;
+        font-size: 14px;
+    }
+    .phrase {
+        font-size: 12px;
+        width: 80%;
+        margin-top: 10px;
+    }
+    .container {
+        width: 90%;
+        max-width: 300px;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        margin-top: 25px;
+    }
+    .input-box {
+        display: flex;
+        align-items: center;
+        background: transparent;
+        border: 2px solid #2d4356;
+        padding: 10px;
+        border-radius: 10px;
+    }
+    .input-box input {
+        flex: 1;
+        border: none;
+        background: none;
+        outline: none;
+        font-size: 14px;
+    }
+    .info-icon {
+        font-size: 16px;
+        margin-left: 10px;
+    }
+    button {
+        padding: 10px;
+        border: none;
+        border-radius: 10px;
+        font-size: 14px;
+        cursor: pointer;
+        font-weight: bold;
+        background-color: #2d4356;
+        color: white;
+        width: 150px;
+        margin: 20px auto 0 auto;
+    }
+    .img-box {
+        width: 120px;
+        margin-top: 25px;
+        height: 100px;
+    }
+    .footer-text {
+        font-size: 12px;
+        margin-top: 10px;
+    }
+</style>
+</head>
+<body>
+    <h1>U-Emotion</h1>
+    <div class="emoji">💗</div>
+
+    <p class="sub">"Bienvenido a U-Emotion"</p>
+
+    <p class="phrase">
+        "Las mejores lecciones no solo vienen de los aciertos, sino de los errores.
+        Un tropiezo en el camino no deshace el destino al que te diriges."
+    </p>
+    
+    <div class = "container" >
+        <form action="/registro" method="POST">
+
+            <div class="input-box">
+                <input type="email" name="email" placeholder="Email" required />
+                <span class="info-icon">ℹ️</span>
+            </div>
+
+            <div class="input-box">
+                <input type="text" name="matricula" placeholder="Matrícula" required />
+                <span class="info-icon">ℹ️</span>
+            </div>
+
+            <div class="input-box">
+                <input type="password" name="password" placeholder="Contraseña" required />
+                <span class="info-icon">ℹ️</span>
+            </div>
+
+            <button type="submit">Registrarse</button>
+
+        </form>
+    </div>
+    
+    <img class="img-box"
+        src="https://cdn-icons-png.flaticon.com/512/9953/9953103.png"
+        alt="Ilustración" />
+
+    <p class="footer-text">"No estás solo en tu viaje universitario"</p>
+</body>
+</html>

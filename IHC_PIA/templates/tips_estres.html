@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tips de Estrés – EuMotion</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+      background-color: #d6ccc7;
+        color: #333;
+        transition: 0.3s ease-in-out;
+    }
+
+    body.dark {
+        background: #111;
+        color: #eee;
+    }
+
+    .container {
+        max-width: 420px;
+        margin: auto;
+        padding: 18px;
+        padding-bottom: 100px;
+    }
+
+    h1 {
+        text-align: center;
+        font-size: 26px;
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+
+    .subtitle {
+        text-align: center;
+        font-size: 15px;
+        margin-bottom: 18px;
+        opacity: 0.8;
+    }
+
+    /* Tarjetas */
+    .card {
+        background: #fff;
+        padding: 16px;
+        border-radius: 14px;
+        margin-bottom: 14px;
+        box-shadow: 0 2px 7px rgba(0,0,0,0.15);
+        animation: fadeIn 0.6s ease;
+    }
+    body.dark .card {
+        background: #1a1a1a;
+        box-shadow: 0 2px 7px rgba(255,255,255,0.08);
+    }
+
+    .card h3 {
+        margin: 0;
+        font-size: 17px;
+        margin-bottom: 6px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .card p {
+        font-size: 14px;
+        margin: 0;
+        line-height: 1.4;
+    }
+
+    /* Tarjetas de motivación */
+    .quote-card {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        background: #fff;
+        padding: 12px;
+        border-radius: 14px;
+        margin-bottom: 14px;
+        box-shadow: 0px 2px 6px rgba(0,0,0,0.15);
+    }
+
+    body.dark .quote-card {
+        background: #1a1a1a;
+        box-shadow: 0px 2px 6px rgba(255,255,255,0.1);
+    }
+
+    .quote-card img {
+        width: 55px;
+        height: 55px;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+
+    .quote-text {
+        font-size: 14px;
+        font-style: italic;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Modo oscuro */
+    #darkBtn {
+        position: fixed;
+        top: 15px;
+        right: 15px;
+        background: #0078ff;
+        color: white;
+        border: none;
+        padding: 10px 14px;
+        border-radius: 10px;
+        cursor: pointer;
+        z-index: 10;
+    }
+
+    body.dark #darkBtn {
+        background: #444;
+    }
+
+    /* Enlaces */
+    .link-card {
+        background: #e7f0ff;
+        padding: 14px;
+        border-radius: 12px;
+        margin-bottom: 10px;
+        border-left: 5px solid #1d6ef3;
+    }
+
+    body.dark .link-card {
+        background: #0f172a;
+        border-left: 5px solid #3b82f6;
+    }
+
+    .link-card a {
+        color: #1d6ef3;
+        font-weight: bold;
+        text-decoration: none;
+    }
+    body.dark .link-card a {
+        color: #83b4ff;
+    }
+
+    /* Emergencia */
+    .alert {
+        background: #ffe8e8;
+        border-left: 5px solid #ff3d3d;
+        padding: 15px;
+        border-radius: 12px;
+        margin-top: 15px;
+    }
+    body.dark .alert {
+        background: #2d0000;
+        border-left: 5px solid #ff6b6b;
+    }
+
+     /* NAVBAR */
+    .navbar {
+        position: fixed;
+        bottom: 0;
+        width: 100%;
+        display: flex;
+        justify-content: space-around;
+        background-color: #d6ccc7;
+        padding: 10px 0;
+        border-top: 2px solid #b9b0ac;
+    }
+
+    .navbar img {
+        width: 32px;
+        transition: 0.2s ease;
+    }
+
+    .navbar img:hover {
+        transform: scale(1.2);
+        cursor: pointer;
+    }
+</style>
+</head>
+
+<body>
+
+<button id="darkBtn">Modo oscuro</button>
+
+<div class="container">
+
+    <h1>Tips para el estrés</h1>
+    <p class="subtitle">Consejos prácticos antes y durante los exámenes</p>
+
+    <!-- Tip 1 -->
+    <div class="card">
+        <h3>📚 Divide tu estudio</h3>
+        <p>Estudiar en sesiones de 25 minutos mejora la retención y evita la saturación mental.</p>
+    </div>
+
+    <!-- Tip 2 -->
+    <div class="card">
+        <h3>💧 Mantente hidratado</h3>
+        <p>La deshidratación disminuye tu concentración. Mantén agua cerca mientras estudias.</p>
+    </div>
+
+    <!-- Tip 3 -->
+    <div class="card">
+        <h3>🛌 Duerme bien</h3>
+        <p>Una buena noche de sueño mejora la memoria, el enfoque y tu rendimiento general.</p>
+    </div>
+
+    <!-- Tip 4 -->
+    <div class="card">
+        <h3>🧠 Simula un examen</h3>
+        <p>Hacer ejercicios prácticos reduce el miedo a lo desconocido y aumenta la confianza.</p>
+    </div>
+
+    <br>
+    <h2 style="font-size:18px;">📘 Recursos útiles</h2>
+
+    <div class="link-card">
+        <p><b>Guía oficial de técnicas de estudio </b></p>
+        <a href="https://conecta.tec.mx/es/noticias/nacional/educacion/10-tecnicas-de-estudio-que-pueden-potenciar-tu-aprendizaje" target="_blank">Abrir recurso</a>
+    </div>
+
+    <div class="link-card">
+        <p><b>Playlist lofi para estudiar</b></p>
+        <a href="https://youtu.be/jfKfPfyJRdk" target="_blank">Escuchar</a>
+    </div>
+
+    <br>
+    <h2 style="font-size:18px;">✨ Tarjetas motivacionales</h2>
+
+    <!-- Einstein -->
+    <div class="quote-card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/d/d3/Albert_Einstein_Head.jpg">
+        <p class="quote-text">"No tengo talentos especiales, solo soy apasionadamente curioso." – Albert Einstein</p>
+    </div>
+
+    <!-- Marie Curie -->
+    <div class="quote-card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/7/7e/Marie_Curie_c1920.jpg">
+        <p class="quote-text">"Nada en la vida debe ser temido, solo comprendido." – Marie Curie</p>
+    </div>
+
+    <!-- Nikola Tesla -->
+    <div class="quote-card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/d/d4/N.Tesla.JPG">
+        <p class="quote-text">"Si quieres descubrir los secretos del universo, piensa en términos de energía y frecuencia." – Nikola Tesla</p>
+    </div>
+
+    <!-- Richard Feynman -->
+    <div class="quote-card">
+        <img src="https://tse1.mm.bing.net/th/id/OIP.AJ48IrlZgOrPcgGYVmXKwgHaE8?rs=1&pid=ImgDetMain&o=7&rm=3">
+        <p class="quote-text">"Lo que no puedo crear, no lo entiendo." – Richard Feynman</p>
+    </div>
+
+    <div class="alert">
+        <h3>⚠️ ¿Agobiado?</h3>
+        <p>Haz una pausa, respira y recuerda: tu valor no depende de un examen. Busca apoyo si lo necesitas.</p>
+    </div>
+
+</div>
+
+<div class="navbar">
+    <img src="https://cdn-icons-png.flaticon.com/512/1946/1946488.png"
+        onclick="window.location.href='/inicial'">
+
+    <img src="https://cdn-icons-png.flaticon.com/512/954/954591.png"
+        onclick="window.location.href='/orientacion'">
+
+    <img src="https://cdn-icons-png.flaticon.com/512/833/833472.png"
+        onclick="window.location.href='/autocuidado'">
+
+    <img src="https://cdn-icons-png.flaticon.com/512/561/561127.png"
+        onclick="window.location.href='/recomendaciones'">
+
+    <img src="https://cdn-icons-png.flaticon.com/512/456/456212.png"
+        onclick="window.location.href='/perfil'">
+</div>
+
+<script>
+    document.getElementById("darkBtn").onclick = () => {
+        document.body.classList.toggle("dark");
+    };
+</script>
+
+</body>
+</html>

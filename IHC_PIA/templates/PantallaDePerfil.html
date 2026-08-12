@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Perfil</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background-color: #d6ccc7;
+        font-family: Arial, sans-serif;
+        text-align: center;
+    }
+
+    h1 {
+        font-size: 28px;
+        text-align: left;
+        margin: 20px 0 0 25px;
+        font-weight: bold;
+    }
+
+    .titulo-sec {
+        font-weight: bold;
+        margin-top: 30px;
+    }
+
+    .foto-perfil img {
+        margin-top: 10px;
+        width: 120px;
+        border-radius: 50%;
+    }
+
+    .config-lista {
+        margin-top: 40px;
+        text-align: left;
+        width: 70%;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .config-item {
+        font-size: 15px;
+        margin: 15px 0;
+        cursor: pointer;
+        padding: 5px 0;
+    }
+
+    .config-item:hover {
+        background-color: #c8c0bb;
+        padding-left: 10px;
+        border-radius: 10px;
+        transition: 0.2s ease;
+    }
+
+    /* Barra inferior */
+    .navbar {
+        position: fixed;
+        bottom: 0;
+        width: 100%;
+        display: flex;
+        justify-content: space-around;
+        background-color: #d6ccc7;
+        padding: 10px 0;
+    }
+
+    .navbar img {
+        width: 35px;
+        cursor: pointer;
+        transition: 0.2s ease;
+    }
+
+    .navbar img:hover {
+        transform: scale(1.2);
+    }
+</style>
+</head>
+<body>
+
+    <h1>Perfil</h1>
+        <p class="titulo-sec">Usuario</p>
+    <div class="foto-perfil">
+        <img src="https://cdn-icons-png.flaticon.com/512/456/456212.png" />
+    </div>
+    <p>Email: {{ usuario.email }}</p>
+    <p>Matrícula: {{ usuario.matricula }}</p>
+
+    <h2>Historial emocional</h2>
+
+<ul>
+{% for emo in historial %}
+    <li>{{ emo.emocion }} — {{ emo.fecha }}</li>
+{% endfor %}
+</ul>
+
+
+    <p class="titulo-sec">Configuración</p>
+
+    <div class="config-lista">
+        <div class="config-item" onclick="window.location.href='/'" >Seguridad</div>
+        <div class="config-item" onclick="window.location.href='/privacidad'">Privacidad</div>
+        <div class="config-item" onclick="window.location.href='/notificaciones'">Notificaciones</div>
+        <div class="config-item" onclick="window.location.href='/ayuda_soporte'">Ayuda y soporte</div>
+        <div class="config-item" onclick="window.location.href='/'">Cerrar sesión</div>
+    </div>
+
+<div class="navbar">
+    <img src="https://cdn-icons-png.flaticon.com/512/1946/1946488.png"
+        onclick="window.location.href='/inicial'">
+
+    <img src="https://cdn-icons-png.flaticon.com/512/954/954591.png"
+        onclick="window.location.href='/orientacion'">
+
+    <img src="https://cdn-icons-png.flaticon.com/512/833/833472.png"
+        onclick="window.location.href='/autocuidado'">
+
+    <img src="https://cdn-icons-png.flaticon.com/512/561/561127.png"
+        onclick="window.location.href='/recomendaciones'">
+
+    <img src="https://cdn-icons-png.flaticon.com/512/456/456212.png"
+        onclick="window.location.href='/perfil'">
+</div>
+</body>
+</html>

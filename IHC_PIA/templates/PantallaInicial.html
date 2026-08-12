@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Emociones</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background-color: #d6ccc7;
+        font-family: Arial, sans-serif;
+        text-align: center;
+    }
+
+    h1 {
+        font-size: 28px;
+        margin-top: 20px;
+    }
+
+    .pregunta {
+        background-color: #55a9e6;
+        color: black;
+        padding: 15px;
+        width: 70%;
+        margin: 20px auto;
+        border-radius: 10px;
+        font-size: 16px;
+    }
+
+    .emocion {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        width: 200px;
+        margin: 18px auto;
+        font-size: 16px;
+    }
+
+    .emocion img {
+        width: 55px;
+    }
+
+    /* Barra inferior */
+    .navbar {
+        position: fixed;
+        bottom: 0;
+        width: 100%;
+        display: flex;
+        justify-content: space-around;
+        background-color: #d6ccc7;
+        padding: 10px 0;
+    }
+
+    .navbar img {
+        width: 30px;
+    }
+    .navbar img:hover {
+        transform: scale(1.2);
+        transition: 0.2s ease;
+        cursor: pointer;
+    }
+
+    .emocion:hover {
+        background-color: #c8c0bb;
+        border-radius: 10px;
+        padding-left: 10px;
+        transition: 0.2s ease;
+        cursor: pointer;
+    }
+
+    .emocion button {
+    border: none;
+    background: none;
+    padding: 0;
+    cursor: pointer;
+    width: 100%;
+}
+</style>
+</head>
+
+<body>
+
+    <h1>Bienvenid@</h1>
+
+    <div class="pregunta">¿Cómo te sientes hoy?</div>
+
+<form action="/guardar_emocion" method="POST" class="emocion">
+    <input type="hidden" name="emocion" value="Muy feliz">
+    <button type="submit">
+        <img src="https://cdn-icons-png.flaticon.com/512/742/742751.png" />
+        <span>Muy feliz</span>
+    </button>
+</form>
+
+<form action="/guardar_emocion" method="POST" class="emocion">
+    <input type="hidden" name="emocion" value="Feliz">
+    <button type="submit">
+    <img src="https://cdn-icons-png.flaticon.com/512/742/742781.png" /> 
+        <span>Feliz</span>
+    </button>
+</form>
+
+
+
+<form action="/guardar_emocion" method="POST" class="emocion">
+    <input type="hidden" name="emocion" value="Neutral">
+    <button type="submit">
+        <img src="https://cdn-icons-png.flaticon.com/512/742/742774.png" />
+        <span>Neutral</span>
+    </button>
+</form>
+
+<form action="/guardar_emocion" method="POST" class="emocion">
+    <input type="hidden" name="emocion" value="Triste">
+    <button type="submit">
+        <img src="https://cdn-icons-png.flaticon.com/512/742/742752.png" />
+        <span>Triste</span>
+    </button>
+</form>
+
+<form action="/guardar_emocion" method="POST" class="emocion">
+    <input type="hidden" name="emocion" value="Muy triste">
+    <button type="submit">
+        <img src="https://cdn-icons-png.flaticon.com/512/742/742760.png" />
+        <span>Muy triste</span>
+    </button>
+</form>
+
+<a href="{{ url_for('ia_apoyo') }}" 
+    style="
+        display:block;
+        margin:20px auto;
+        max-width:220px;
+        background:#1f3f57;
+        color:white;
+        padding:15px;
+        border-radius:10px;
+        text-align:center;
+        font-weight:bold;
+        text-decoration:none;">
+    Asistente de Apoyo (IA)
+</a>
+</body>
+
+<div class="navbar">
+    <img src="https://cdn-icons-png.flaticon.com/512/1946/1946488.png"
+        onclick="window.location.href='/inicial'">
+
+    <img src="https://cdn-icons-png.flaticon.com/512/954/954591.png"
+        onclick="window.location.href='/orientacion'">
+
+    <img src="https://cdn-icons-png.flaticon.com/512/833/833472.png"
+        onclick="window.location.href='/autocuidado'">
+
+    <img src="https://cdn-icons-png.flaticon.com/512/561/561127.png"
+        onclick="window.location.href='/recomendaciones'">
+
+    <img src="https://cdn-icons-png.flaticon.com/512/456/456212.png"
+        onclick="window.location.href='/perfil'">
+</div>
+
+</body>
+</html>

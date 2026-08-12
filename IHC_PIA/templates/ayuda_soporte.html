@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ayuda y Soporte</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background-color: #d6ccc7;
+        font-family: Arial, sans-serif;
+        text-align: center;
+    }
+
+    h1 {
+        margin-top: 25px;
+        font-size: 26px;
+        font-weight: bold;
+    }
+
+    .section-title {
+        width: 340px;
+        margin: 25px auto 10px auto;
+        text-align: left;
+        font-size: 14px;
+        font-weight: bold;
+        color: #333;
+    }
+
+    .item {
+        width: 340px;
+        background: white;
+        margin: 8px auto;
+        padding: 15px;
+        border-radius: 10px;
+        font-size: 15px;
+        text-align: left;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .item:hover {
+        background: #f3ede7;
+        cursor: pointer;
+    }
+
+    /* NAVBAR */
+    .navbar {
+        position: fixed;
+        bottom: 0;
+        width: 100%;
+        display: flex;
+        justify-content: space-around;
+        background-color: #d6ccc7;
+        padding: 10px 0;
+        border-top: 2px solid #b9b0ac;
+    }
+
+    .navbar img {
+        width: 30px;
+        transition: 0.2s;
+    }
+
+    .navbar img:hover {
+        transform: scale(1.2);
+        cursor: pointer;
+    }
+
+</style>
+</head>
+<body>
+
+<h1>Ayuda y Soporte</h1>
+
+<!-- PREGUNTAS FRECUENTES -->
+<div class="section-title">Preguntas Frecuentes (FAQ)</div>
+<div class="item">¿Cómo puedo restablecer mi progreso en los ejercicios?</div>
+<div class="item">¿La aplicación funciona sin conexión a internet?</div>
+<div class="item">¿Dónde puedo encontrar mis ejercicios recomendados?</div>
+<div class="item">¿Qué hago si un temporizador no funciona?</div>
+
+<!-- CONTACTO -->
+<div class="section-title">Contacto</div>
+<div class="item">✉️ Correo de soporte: soporteihc@gmail.com</div>
+
+<!-- POLÍTICA DE PRIVACIDAD -->
+<div class="section-title">Política de privacidad</div>
+<div class="item">
+    Nuestra aplicación respeta completamente la privacidad del usuario. Toda la información generada en los ejercicios es anónima y no se almacena ningún dato personal. 
+    No compartimos información con terceros y cada acción dentro de la app está diseñada para proteger tu bienestar y confidencialidad.
+</div>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <img src="https://cdn-icons-png.flaticon.com/512/1946/1946488.png"
+        onclick="window.location.href='/inicial'">
+
+    <img src="https://cdn-icons-png.flaticon.com/512/954/954591.png"
+        onclick="window.location.href='/orientacion'">
+
+    <img src="https://cdn-icons-png.flaticon.com/512/833/833472.png"
+        onclick="window.location.href='/autocuidado'">
+
+    <img src="https://cdn-icons-png.flaticon.com/512/561/561127.png"
+        onclick="window.location.href='/recomendaciones'">
+
+    <img src="https://cdn-icons-png.flaticon.com/512/456/456212.png"
+        onclick="window.location.href='/perfil'">
+</div>
+
+</body>
+</html>
